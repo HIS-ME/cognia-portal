@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cognia accreditation portal</title>
+<meta name="claude:search" content="An internal accreditation portal for Horizon International Schools, Dahrat Laban branch. Staff browse Cognia standards and indicators, upload evidence files, complete forms, run student, parent and staff surveys and track an improvement plan. Navy and gold dashboard with light and dark themes. Similar to an accreditation evidence tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: navy + gold institutional palette; sidebar shell with a single working column; serif display, humanist sans body */
+:root{--accent:#17305a;--accent-ink:#fff;--gold:#b8891a;--bg:#f4f5f8;--surface:#fff;--soft:#eceff5;--ink:#18202f;--muted:#566078;--line:#d9dee8;--good:#1f7a4d;--warn:#a85f00;--crit:#b3261e;--info:#1c5ea8;--display:'Source Serif 4',Georgia,serif;--body:'Source Sans 3',system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#8fb2ec;--accent-ink:#0e1a30;--gold:#e0b44a;--bg:#0d1420;--surface:#151f2f;--soft:#1c2840;--ink:#e8ecf4;--muted:#9fabc0;--line:#283650;--good:#5ec28f;--warn:#e8a54b;--crit:#f08a82;--info:#7db4f0;color-scheme:dark}}
+:root[data-theme="dark"]{--accent:#8fb2ec;--accent-ink:#0e1a30;--gold:#e0b44a;--bg:#0d1420;--surface:#151f2f;--soft:#1c2840;--ink:#e8ecf4;--muted:#9fabc0;--line:#283650;--good:#5ec28f;--warn:#e8a54b;--crit:#f08a82;--info:#7db4f0;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h4{margin:0}
+p{margin:0 0 .6em}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.muted{color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--accent);color:var(--accent-ink);border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.mark{flex:none;width:38px;height:38px;border-radius:9px;background:var(--gold);color:#17305a;display:grid;place-items:center;font:700 22px var(--display)}
+.brand b{display:block;font:700 17px/1.15 var(--display)}
+.brand span{display:block;font-size:13px;opacity:.85}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px;white-space:nowrap}
+.top .btn{background:rgba(255,255,255,.14);border-color:transparent;color:inherit}
+.top .btn:hover{background:rgba(255,255,255,.26)}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;max-width:1280px;margin:0 auto;padding:22px 20px 40px}
+#nav{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:3px}
+#nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:500}
+#nav a:hover{background:var(--soft)}
+#nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+svg.i{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{min-width:0}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.ph h2{font-size:28px}
+.ph p{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:600 15px var(--body);display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.danger{color:var(--crit)}
+.btn.sm{padding:4px 10px;font-size:14px}
+.btn.link{border:0;background:none;padding:2px 4px;color:var(--accent);text-decoration:underline}
+.hero{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#000));color:var(--accent-ink);border-radius:14px;padding:24px;margin-bottom:16px;border-bottom:4px solid var(--gold)}
+.hero h2{font-size:27px}
+.hero p{opacity:.9;max-width:64ch;margin-top:6px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s}
+.hero .bar{background:rgba(255,255,255,.22);margin-top:14px}
+.big{font:700 34px var(--display);font-variant-numeric:tabular-nums}
+.tile small,.lbl{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.badge,.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.badge{--c:var(--muted);color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.pill{background:var(--soft);color:var(--muted)}
+ul.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.plain li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+ul.plain li:last-child{border:0;padding:0}
+.empty{color:var(--muted);padding:10px 0}
+.tl{list-style:none;margin:0;padding:0;counter-reset:s}
+.tl li{position:relative;padding:0 0 18px 46px;counter-increment:s}
+.tl li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.tl li::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl b{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted);font-weight:600}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%;min-width:0}
+input[type=radio],input[type=checkbox]{width:auto}
+textarea{resize:vertical}
+.filters input,.filters select{min-width:170px}
+details.std{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.std>summary{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;list-style:none;font-weight:600}
+details.std>summary::-webkit-details-marker{display:none}
+details.std>summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--muted)}
+details.std[open]>summary::after{content:"–"}
+.sid{background:var(--accent);color:var(--accent-ink);border-radius:7px;padding:1px 9px;font-size:14px}
+.cnt{color:var(--muted);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+.sbody{padding:0 16px 14px}
+.sub{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:12px 0 6px}
+ul.ind{margin:0;padding-left:20px}
+.dom>h3{margin:20px 0 10px;padding-left:12px;border-left:5px solid var(--gold);font-size:21px}
+.evr{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.evh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+.evh h4{font-size:16px}
+.evg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:8px}
+.evr label,.fld{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600;color:var(--muted)}
+.dz{position:relative;display:block;margin:10px 0 6px;padding:14px;border:2px dashed var(--line);border-radius:10px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface);font-size:14px;font-weight:500;overflow:hidden}
+.dz:hover,.dz.over,.dz:focus-within{border-color:var(--gold);background:var(--soft)}
+.dz u{color:var(--accent);font-weight:600}
+.dzbar{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--gold);transition:width .2s}
+ul.files{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.files li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:14px}
+ul.files .fn{font-weight:600;overflow-wrap:anywhere;flex:1 1 180px}
+ul.files small{color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-size:13px;white-space:nowrap}
+th button{all:unset;cursor:pointer;font-weight:700}
+th button:focus-visible{outline:3px solid var(--gold)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:600 15px var(--body);padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.fld.wide{grid-column:1/-1}
+.fld span{color:var(--ink);font-weight:600;font-size:14px}
+fieldset.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;margin:0 0 10px;min-width:0}
+fieldset.q legend{font-weight:600;padding:0 6px}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.lk label{display:flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:99px;font-size:14px;cursor:pointer;font-weight:500;color:var(--ink)}
+.lk label:has(input:checked){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lk label:has(input:focus-visible){outline:3px solid var(--gold)}
+.dist{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--soft);margin:6px 0 2px}
+.dist i{display:block;height:100%}
+.res{padding:10px 0;border-bottom:1px solid var(--line)}
+.res:last-child{border:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px}
+.fcard{display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+.hint{font-size:13px;color:var(--muted)}
+.note{border-left:4px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14.5px;margin-bottom:14px}
+details.faq{border-bottom:1px solid var(--line);padding:8px 0}
+details.faq summary{cursor:pointer;font-weight:600}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,14,26,.6);display:grid;place-items:center;padding:16px;overflow:auto}
+.mdl{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto}
+.mdl.wide{width:min(760px,100%)}
+.mdl h3{margin-bottom:12px}
+.mdl .row{margin-top:14px;justify-content:flex-end}
+img.pv{max-width:100%;max-height:60vh;display:block;margin:0 auto 8px;border-radius:8px}
+#toasts{position:fixed;bottom:16px;right:16px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100% - 32px))}
+.toast{background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:10px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:in .25s}
+.toast.err{background:var(--crit);color:#fff}
+@keyframes in{from{transform:translateY(8px);opacity:0}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 28px}
+pre.sum,textarea.mono{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:860px){
+ .shell{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 16px 32px}
+ #nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px;gap:6px}
+ #nav a{white-space:nowrap;border:1px solid var(--line);background:var(--surface)}
+ .top{padding:8px 14px}.brand span,.top .chip.hide{display:none}
+ .ph h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark" aria-hidden="true">H</div><div><b>Horizon International Schools</b><span>Dahrat Laban Branch · Cognia Accreditation Portal</span></div></div>
+  <span class="chip hide" id="progChip">Evidence 0%</span>
+  <button class="btn sm" data-a="exp" type="button">Export summary</button>
+  <button class="btn sm" data-a="theme" type="button" id="themeBtn" aria-label="Switch light or dark theme">Theme</button>
+  <button class="btn sm" data-a="signout" type="button" id="userBtn">Sign in</button>
+</header>
+<div class="shell">
+  <nav id="nav" aria-label="Portal sections"></nav>
+  <main id="main"><div id="view"></div></main>
+</div>
+<footer>Horizon International Schools · Dahrat Laban Branch · Internal accreditation workspace</footer>
+<div id="modal-root"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONFIG — edit these without touching the rest of the code
+   ===================================================================== */
+const CONFIG = {
+  maxFileMB: 25,
+  allowedExt: ['pdf','doc','docx','xls','xlsx','ppt','pptx','csv','txt','png','jpg','jpeg','gif','webp'],
+  // To move storage to the cloud later, replace DB.put / DB.get / DB.del below
+  // with Firebase Storage calls, and replace save() with Firestore writes.
+  firebase: null /* { apiKey:'', authDomain:'', projectId:'', storageBucket:'', appId:'' } */
+};
+
+/* =====================================================================
+   STANDARDS DATA — placeholder wording. Check against the official
+   Cognia Performance Standards manual and edit freely.
+   ===================================================================== */
+const DOMAINS = [
+ {id:'LC',name:'Leadership Capacity',blurb:'How the school sets direction, governs itself and engages stakeholders.',standards:[
+  {id:1,title:'Purpose and Direction',ind:['The school has a clear, current vision, mission and set of beliefs.','Stakeholders take part in setting and reviewing the school purpose.'],ev:['Vision, mission and core values statement','Strategic plan with measurable goals','Minutes of stakeholder meetings that reviewed the vision','Evidence of vision displayed and shared (website, handbook)']},
+  {id:2,title:'Governance and Leadership',ind:['Governing body roles and responsibilities are defined and followed.','Leaders use data and a defined process to monitor school performance.'],ev:['Governance structure and organization chart','Board or owner meeting minutes','Policy and procedure manual','Leader evaluation process and calendar']},
+  {id:3,title:'Stakeholder Engagement and Communication',ind:['The school communicates regularly with families and the community.','Stakeholder feedback is gathered and used to improve.'],ev:['Communication calendar and samples (newsletters, notices)','Parent engagement activity log','Survey summaries with improvement actions','Parent–teacher meeting records']}]},
+ {id:'LRN',name:'Learning Capacity',blurb:'The culture, curriculum, instruction and assessment that drive student learning.',standards:[
+  {id:4,title:'Learning Culture and Environment',ind:['The school culture is safe, respectful and supports high expectations.','Students receive academic and personal support services.'],ev:['Behavior and student wellbeing policy','Counseling and student support records','Classroom observation summaries (eleot)','Student recognition and activity samples']},
+  {id:5,title:'Curriculum and Instruction',ind:['The curriculum is documented, aligned and reviewed regularly.','Teachers use varied, evidence-based instructional strategies.'],ev:['Curriculum maps and scope and sequence','Sample lesson plans','Curriculum review schedule and minutes','Instructional strategies evidence (walkthroughs, peer visits)']},
+  {id:6,title:'Assessment and Student Growth',ind:['Assessment methods are valid, varied and aligned to the curriculum.','Student performance data is analyzed and used to adjust teaching.'],ev:['Assessment policy and calendar','Student performance data reports (3 years)','Data analysis meeting minutes','Samples of feedback to students']}]},
+ {id:'RES',name:'Resource Capacity',blurb:'Staffing, professional learning, facilities, safety and finances that support the school.',standards:[
+  {id:7,title:'Staffing and Professional Learning',ind:['Staff are qualified and appropriately assigned.','Professional learning is planned, tracked and linked to school goals.'],ev:['Staff qualification and certification records','Professional development plan','Professional development attendance logs','Teacher appraisal procedure']},
+  {id:8,title:'Resources, Facilities and Safety',ind:['Facilities and learning resources are adequate and well maintained.','Safety, health and emergency procedures are in place and practiced.'],ev:['Facility inspection and maintenance records','Emergency and evacuation drill logs','Library and technology resource inventory','Health and safety policy']},
+  {id:9,title:'Financial and Operational Management',ind:['Budgeting links to the school improvement priorities.','Financial and operational records are accurate and reviewed.'],ev:['Annual budget linked to improvement plan','Financial audit or review statement','Admissions and enrollment records','Operational risk and contingency plan']}]}
+];
+const SURVEYS = {
+ student:{title:'Student Survey',qs:['My teachers expect me to do my best work.','I feel safe at school.','My teachers help me when a lesson is difficult.','I understand how to use what I learn outside school.','I get useful feedback on my work.','Students treat each other with respect.','I can use technology to help me learn.','My school listens to student ideas.']},
+ parent:{title:'Parent Survey',qs:['The school communicates with me regularly.','My child is safe at school.','The school has a clear vision for student success.','My child is challenged to do their best.','I receive clear information about my child\'s progress.','I can easily reach teachers and leaders.','The school involves parents in important decisions.','School buildings and resources are well maintained.']},
+ staff:{title:'Teacher and Staff Survey',qs:['Staff share a common vision for the school.','School leaders support improvement.','Professional learning is relevant to my work.','I have time to collaborate with colleagues.','I have the resources I need to teach well.','We use assessment data to adjust instruction.','The school culture is respectful and supportive.','Safety and emergency procedures are clear.']}
+};
+const LIKERT = ['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];
+const LCOL = ['--crit','--warn','--muted','--info','--good'];
+const SCALE_SA = [['1','1 · Insufficient'],['2','2 · Initiating'],['3','3 · Improving'],['4','4 · Impacting']];
+const SCALE_EL = [['1','1 · Not observed'],['2','2 · Somewhat evident'],['3','3 · Evident'],['4','4 · Very evident']];
+const ELEOT = ['Equitable Learning','High Expectations','Supportive Learning','Active Learning','Progress Monitoring and Feedback','Well-Managed Learning','Digital Learning'];
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const dstr=d=>new Date(d).toISOString().slice(0,10);
+const today=()=>dstr(Date.now());
+const plus=n=>dstr(Date.now()+n*864e5);
+const fmtSize=b=>b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':(b/1048576).toFixed(1)+' MB';
+const STATUSES=['Not Started','In Progress','Uploaded','Approved'];
+const SCOL={'Not Started':'--crit','In Progress':'--warn','Uploaded':'--info','Approved':'--good'};
+const ICON={
+ home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+ about:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>',
+ standards:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',
+ library:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ surveys:'<path d="M5 20V11M12 20V4M19 20v-6"/>',
+ forms:'<path d="M9 4h6v3H9zM7 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2M8 12h8M8 16h5"/>',
+ plan:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+ team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'
+};
+const svg=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+const ROUTES=[['home','Dashboard'],['about','About Cognia'],['standards','Standards and evidence'],['library','Evidence library'],['surveys','Surveys'],['forms','Forms and templates'],['plan','Improvement plan'],['team','Team and tasks'],['help','Help and data']];
+
+// number the evidence items
+DOMAINS.forEach(d=>d.standards.forEach(s=>{s.dom=d.id;s.ev=s.ev.map((t,i)=>({id:`S${s.id}-E${i+1}`,title:t,stdId:s.id}));}));
+const ALLSTD=DOMAINS.flatMap(d=>d.standards);
+const ALLEV=ALLSTD.flatMap(s=>s.ev.map(e=>({...e,stdTitle:s.title,dom:s.dom})));
+const STDOPTS=ALLSTD.map(s=>[`S${s.id}`,`S${s.id} · ${s.title}`]);
+
+/* =====================================================================
+   STATE (localStorage) and FILE STORE (IndexedDB)
+   ===================================================================== */
+const KEY='hisp_cognia_v1';
+function seed(){return{user:null,theme:null,evidence:{},templates:{},surveys:{student:[],parent:[],staff:[]},forms:{},
+ plan:[{id:uid(),sample:true,goal:'Raise parent survey participation to 70%',std:'S3',actions:'Send reminders and set up survey stations at open day.',owner:'Sample coordinator',start:today(),end:plus(60),status:'In Progress',progress:25}],
+ team:[{id:uid(),sample:true,name:'Sample coordinator',role:'Cognia coordinator',committee:'Steering committee',standards:['S1','S2']}],
+ tasks:[{id:uid(),sample:true,title:'Collect the signed vision and mission statement',who:'Sample coordinator',due:plus(10),done:false},{id:uid(),sample:true,title:'Schedule the first classroom observation round',who:'Sample coordinator',due:plus(21),done:false}],
+ links:{drive:'',student:'',parent:'',staff:''}}}
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign(seed(),S&&typeof S==='object'?S:{});
+S.links=Object.assign({drive:'',student:'',parent:'',staff:'',std:{}},S.links);
+S.links.std=S.links.std||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const DB={db:null,mem:new Map(),
+ async open(){if(this.db)return this.db;try{this.db=await new Promise((res,rej)=>{const r=indexedDB.open('hisp_cognia_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}catch(e){this.db=null}return this.db},
+ async tx(mode,fn){const db=await this.open();if(!db)return fn(null);return new Promise((res,rej)=>{const t=db.transaction('files',mode);const st=t.objectStore('files');let out;const rq=fn(st);if(rq)rq.onsuccess=()=>{out=rq.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);})},
+ async put(id,blob){const db=await this.open();if(!db){this.mem.set(id,blob);return}return this.tx('readwrite',st=>st.put(blob,id))},
+ async get(id){const db=await this.open();if(!db)return this.mem.get(id);return this.tx('readonly',st=>st.get(id))},
+ async del(id){const db=await this.open();if(!db){this.mem.delete(id);return}return this.tx('readwrite',st=>st.delete(id))}
+};
+
+const g=id=>S.evidence[id]||{status:'Not Started',owner:'',due:'',notes:'',files:[]};
+const mk=id=>(S.evidence[id]??={status:'Not Started',owner:'',due:'',notes:'',files:[]});
+const isDone=id=>['Uploaded','Approved'].includes(g(id).status);
+const canManage=()=>!!S.user&&['Admin','Coordinator'].includes(S.user.role);
+const stdName=k=>{const s=ALLSTD.find(x=>'S'+x.id===k);return s?`${k} · ${s.title}`:(k||'')};
+function evPct(){const d=ALLEV.filter(e=>isDone(e.id)).length;return{done:d,total:ALLEV.length,pct:Math.round(d/ALLEV.length*100)}}
+const ui={q:'',status:'all',domain:'all',open:new Set(['std1']),lib:{q:'',domain:'all',status:'all',by:'all',sort:'date',dir:-1},survey:'student',formKey:null};
+
+/* =====================================================================
+   FORMS DEFINITIONS  [label,type,options]
+   ===================================================================== */
+const FORMS=[
+ {key:'profile',title:'School Profile Form',desc:'Core facts about the school, used across the accreditation report.',fields:[['School name','text'],['Branch','text'],['City and region','text'],['Year established','number'],['Grade levels served','text'],['Curriculum','text'],['Total students','number'],['Total teaching staff','number'],['Head of school','text'],['Cognia coordinator','text'],['Mission statement','textarea'],['Vision statement','textarea'],['Key strengths','textarea']]},
+ {key:'selfassess',title:'Self-Assessment and Standards Diagnostic',desc:'Rate each standard from 1 to 4 and write the justification.',fields:ALLSTD.flatMap(s=>[[`S${s.id} ${s.title} · rating`,'rating',SCALE_SA],[`S${s.id} ${s.title} · justification`,'textarea']])},
+ {key:'eleot',title:'Classroom Observation (eleot)',desc:'Rate the seven learning environments from 1 to 4 and note the evidence you saw.',fields:[['Teacher','text'],['Grade and subject','text'],['Observer','text'],['Observation date','date'],...ELEOT.flatMap(e=>[[e,'rating',SCALE_EL],[e+' · evidence','textarea']])]},
+ {key:'minutes',title:'Meeting Minutes Form',desc:'Record accreditation committee and team meetings.',fields:[['Meeting title','text'],['Date','date'],['Attendees','textarea'],['Agenda','textarea'],['Discussion','textarea'],['Decisions','textarea'],['Action items and owners','textarea'],['Next meeting date','date']]},
+ {key:'actionplan',title:'Action and Improvement Plan Form',desc:'Describe one improvement goal in detail. Track progress in the Improvement plan section.',fields:[['Improvement goal','textarea'],['Linked standard','select',STDOPTS],['Action steps','textarea'],['Owner','text'],['Start date','date'],['End date','date'],['Resources needed','textarea'],['Success indicator','textarea']]},
+ {key:'pdlog',title:'Teacher Professional Development Log',desc:'Log training that supports the school goals.',fields:[['Teacher name','text'],['Training title','text'],['Provider','text'],['Date','date'],['Hours','number'],['Linked standard','select',STDOPTS],['Impact on classroom practice','textarea']]},
+ {key:'engagement',title:'Stakeholder Engagement Log',desc:'Record events and contacts with families, students, staff and the community.',fields:[['Activity','text'],['Date','date'],['Stakeholder group','select',['Students','Parents','Teachers and staff','Community','Governing body']],['Number of participants','number'],['Summary','textarea'],['Follow-up actions','textarea']]}
+];
+FORMS.forEach(f=>f.fields=f.fields.map(([label,type,opts])=>({k:label,label,type,opts})));
+const FMAP=Object.fromEntries(FORMS.map(f=>[f.key,f]));
+
+function fieldHTML(f,v=''){
+ const id='f_'+uid(),k=esc(f.k),l=esc(f.label||f.k);let c;
+ if(f.type==='textarea')c=`<textarea id="${id}" data-k="${k}" rows="3">${esc(v)}</textarea>`;
+ else if(['select','rating','multi'].includes(f.type)){
+  const multi=f.type==='multi';
+  c=`<select id="${id}" data-k="${k}" ${multi?'multiple size="5"':''}>${multi?'':'<option value="">Select…</option>'}${f.opts.map(o=>{const val=typeof o==='string'?o:o[0],lab=typeof o==='string'?o:o[1];const sel=multi?(v||[]).includes(val):String(v)===val;return `<option value="${esc(val)}" ${sel?'selected':''}>${esc(lab)}</option>`}).join('')}</select>`;
+ }else c=`<input id="${id}" type="${f.type||'text'}" data-k="${k}" value="${esc(v)}" ${f.type==='number'?'min="0" inputmode="numeric"':''}>`;
+ return `<label class="fld ${f.type==='textarea'?'wide':''}" for="${id}"><span>${l}</span>${c}</label>`;
+}
+function collect(root){const o={};$$('[data-k]',root).forEach(el=>{o[el.dataset.k]=el.multiple?[...el.selectedOptions].map(x=>x.value):el.value.trim()});return o}
+
+/* =====================================================================
+   UI UTILITIES
+   ===================================================================== */
+function toast(msg,kind){const t=document.createElement('div');t.className='toast'+(kind==='err'?' err':'');t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),kind==='err'?6000:3200)}
+function modal(html,wide){$('#modal-root').innerHTML=`<div class="ov" data-a="ovl"><div class="mdl ${wide?'wide':''}" role="dialog" aria-modal="true">${html}</div></div>`;const f=$('#modal-root input,#modal-root select,#modal-root textarea,#modal-root button');if(f)f.focus()}
+function closeModal(){if(!S.user)return;$('#modal-root').innerHTML=''}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied to clipboard.')}catch(e){toast('Copy was blocked. Select the text and copy it yourself.','err')}}
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+function badge(st){return `<span class="badge" style="--c:var(${SCOL[st]})">${esc(st)}</span>`}
+function prog(p){return `<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>`}
+function ph(title,sub,extra=''){return `<div class="ph"><div><h2>${esc(title)}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div>${extra}</div>`}
+
+/* =====================================================================
+   FILE UPLOAD
+   ===================================================================== */
+async function addFiles(files,target,zone){
+ const list=target.ev?mk(target.ev).files:(S.templates[target.tpl]??=[]);
+ const arr=[...files];let n=0;const bar=zone&&$('.dzbar',zone);
+ for(let i=0;i<arr.length;i++){
+  const f=arr[i],ext=f.name.split('.').pop().toLowerCase();
+  if(bar)bar.style.width=Math.round((i+1)/arr.length*100)+'%';
+  if(!CONFIG.allowedExt.includes(ext)){toast(`${f.name}: .${ext} files are not accepted. Use PDF, Word, Excel, PowerPoint, CSV, text or images.`,'err');continue}
+  if(f.size>CONFIG.maxFileMB*1048576){toast(`${f.name} is ${fmtSize(f.size)}. The limit is ${CONFIG.maxFileMB} MB.`,'err');continue}
+  const id=uid();
+  try{await DB.put(id,f)}catch(e){toast(`${f.name} could not be stored in this browser. Free some space and try again.`,'err');continue}
+  list.push({id,name:f.name,size:f.size,type:f.type,date:today(),ts:Date.now(),by:S.user?S.user.name:'Unknown'});n++;
+ }
+ if(target.ev&&n){const r=mk(target.ev);if(r.status==='Not Started'||r.status==='In Progress')r.status='Uploaded'}
+ save();if(n)toast(`${n} file${n>1?'s':''} saved.`);render();
+}
+function fileLi(f,ctx){
+ const del=canManage()||f.by===(S.user&&S.user.name);
+ return `<li><span class="fn">${esc(f.name)}</span><small>${fmtSize(f.size)} · ${esc(f.date)} · ${esc(f.by)}</small>
+ <button class="btn sm" type="button" data-a="prevfile" data-id="${f.id}" data-name="${esc(f.name)}">Open</button>
+ ${del?`<button class="btn sm danger" type="button" data-a="delfile" data-id="${f.id}" data-ctx="${esc(ctx)}">Delete</button>`:''}</li>`;
+}
+function dz(t,label){return `<label class="dz" data-t="${esc(t)}"><span>${label||'Drop files here or <u>browse</u>'}</span><input class="vh" type="file" multiple data-up="1" accept="${CONFIG.allowedExt.map(e=>'.'+e).join(',')}"><i class="dzbar"></i></label>`}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+function viewHome(){
+ const p=evPct(),fd=FORMS.filter(f=>(S.forms[f.key]||[]).length).length;
+ const sv=Object.values(S.surveys).reduce((a,b)=>a+b.length,0);
+ const recent=ALLEV.flatMap(e=>g(e.id).files.map(f=>({f,e}))).sort((a,b)=>b.f.ts-a.f.ts).slice(0,5);
+ const pend=[...S.tasks.filter(t=>!t.done).map(t=>({l:t.title,w:t.who,d:t.due})),
+  ...ALLEV.filter(e=>!isDone(e.id)&&g(e.id).due).map(e=>({l:`${e.id} ${e.title}`,w:g(e.id).owner,d:g(e.id).due}))].sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')).slice(0,6);
+ const dl=S.links.drive&&safeUrl(S.links.drive);
+ return `<section class="hero"><h2>Welcome to the Cognia accreditation portal</h2>
+ <p>Horizon International Schools, Dahrat Laban Branch. Work through each standard, upload the required evidence, complete the forms and run the surveys. Everything you save shows up here.</p>
+ ${prog(p.pct)}<div class="row" style="margin-top:8px;justify-content:space-between"><span>${p.done} of ${p.total} evidence items uploaded or approved</span><b>${p.pct}%</b></div></section>
+ <div class="grid" style="margin-bottom:16px">
+  <div class="card tile" style="margin:0"><small>Evidence complete</small><div class="big">${p.pct}%</div></div>
+  <div class="card tile" style="margin:0"><small>Forms started</small><div class="big">${fd}<span class="muted" style="font-size:20px"> / ${FORMS.length}</span></div></div>
+  <div class="card tile" style="margin:0"><small>Survey responses</small><div class="big">${sv}</div></div>
+  <div class="card tile" style="margin:0"><small>Plan actions</small><div class="big">${S.plan.length}</div></div>
+ </div>
+ <div class="card"><h3>Progress by domain</h3><div class="grid">${DOMAINS.map(d=>{const ev=ALLEV.filter(e=>e.dom===d.id),dn=ev.filter(e=>isDone(e.id)).length,pc=Math.round(dn/ev.length*100);return `<a href="#standards" style="text-decoration:none;color:inherit"><b>${esc(d.name)}</b><div class="hint" style="margin:2px 0 8px">${dn} of ${ev.length} items · ${pc}%</div>${prog(pc)}</a>`}).join('')}</div></div>
+ <div class="grid two">
+  <div class="card"><h3>Recent uploads</h3>${recent.length?`<ul class="plain">${recent.map(r=>`<li><span><b>${esc(r.f.name)}</b><br><small class="muted">${esc(r.e.id)} · ${esc(r.f.by)}</small></span><small class="muted">${esc(r.f.date)}</small></li>`).join('')}</ul>`:'<p class="empty">No files yet. Open Standards and evidence to upload the first one.</p>'}</div>
+  <div class="card"><h3>Pending tasks</h3>${pend.length?`<ul class="plain">${pend.map(t=>`<li><span>${esc(t.l)}<br><small class="muted">${esc(t.w||'Unassigned')}</small></span><small class="muted">${esc(t.d||'No date')}</small></li>`).join('')}</ul>`:'<p class="empty">No open tasks.</p>'}</div>
+ </div>
+ ${dl?`<div class="card row"><b>Shared Drive folder</b><a class="btn" href="${esc(dl)}" target="_blank" rel="noopener">Open folder</a></div>`:''}`;
+}
+
+function viewAbout(){
+ const steps=[['Readiness','Form the accreditation committee, review the standards and assign owners.'],['Self-assessment and diagnostic','Rate each standard and gather the evidence that supports each rating.'],['Stakeholder surveys','Collect student, parent and staff feedback and study the results.'],['Improvement plan','Turn the findings into goals, actions, owners and deadlines.'],['Engagement review','Host the Cognia review team, who study the evidence and visit classrooms.'],['Accreditation decision','Cognia reports findings and makes the accreditation decision.'],['Continuous improvement','Report progress on the plan and keep gathering evidence every year.']];
+ return ph('About Cognia accreditation','What the process involves and how this portal supports it.')+
+ `<div class="card"><h3>What Cognia accreditation is</h3><p>Cognia accreditation is a school improvement process built around Performance Standards in three domains: Leadership Capacity, Learning Capacity and Resource Capacity. Schools show evidence for each standard, gather feedback from stakeholders, observe learning in classrooms and publish an improvement plan.</p>
+ <p class="note">The standards and evidence lists in this portal are working placeholders. Verify the wording against the official Cognia Performance Standards manual for your school and edit the <code>DOMAINS</code> block in the code.</p></div>
+ <div class="grid two"><div class="card"><h3>The process</h3><ol class="tl">${steps.map(s=>`<li><b>${s[0]}</b><span class="muted">${s[1]}</span></li>`).join('')}</ol></div>
+ <div class="card"><h3>How to use this portal</h3><ul class="ind"><li><b>Standards and evidence</b>: open a standard, read its indicators and upload files for each evidence item.</li><li><b>Evidence library</b>: search every uploaded file in one table.</li><li><b>Surveys</b>: collect and review stakeholder feedback.</li><li><b>Forms and templates</b>: complete the diagnostic, observation and meeting forms.</li><li><b>Improvement plan</b>: track goals and actions.</li><li><b>Team and tasks</b>: assign people and deadlines.</li></ul></div></div>`;
+}
+
+function stdList(){
+ const q=ui.q.trim().toLowerCase(),filt=!!q||ui.status!=='all';
+ const html=DOMAINS.filter(d=>ui.domain==='all'||d.id===ui.domain).map(d=>{
+  const blocks=d.standards.map(s=>{
+   const evs=s.ev.filter(e=>{const r=g(e.id);if(ui.status!=='all'&&r.status!==ui.status)return false;return !q||[e.title,s.title,r.owner,r.notes,...r.files.map(f=>f.name)].join(' ').toLowerCase().includes(q)});
+   if(!evs.length)return '';
+   const key='std'+s.id,done=s.ev.filter(e=>isDone(e.id)).length,sk='S'+s.id,dlink=safeUrl(S.links.std[sk]);
+   return `<details class="std" data-key="${key}" ${filt||ui.open.has(key)?'open':''}><summary><span class="sid">S${s.id}</span><span>${esc(s.title)}</span><span class="cnt">${done}/${s.ev.length}</span></summary>
+   <div class="sbody"><h4 class="sub">Indicators</h4><ul class="ind">${s.ind.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><h4 class="sub">Shared Google Drive folder</h4><div class="row"><input type="url" data-drive="${sk}" value="${esc(S.links.std[sk]||'')}" placeholder="Paste the Drive folder link for ${sk}" aria-label="Drive folder link for ${sk}" style="flex:1 1 260px;width:auto">${dlink?`<a class="btn" href="${esc(dlink)}" target="_blank" rel="noopener">Open folder</a>`:''}</div><p class="hint" style="margin-top:4px">Set the folder to "Anyone in the school with the link can edit" so the team can upload there.</p><h4 class="sub">Required evidence</h4>${evs.map(evRow).join('')}</div></details>`;
+  }).join('');
+  return blocks?`<section class="dom"><h3>${esc(d.name)}</h3><p class="muted" style="margin-left:17px">${esc(d.blurb)}</p>${blocks}</section>`:'';
+ }).join('');
+ return html||'<p class="empty">No evidence items match these filters.</p>';
+}
+function evRow(e){
+ const r=g(e.id);
+ return `<article class="evr"><div class="evh"><h4>${esc(e.id)} · ${esc(e.title)}</h4>${badge(r.status)}</div>
+ <div class="evg"><label>Status<select data-ev="${e.id}" data-f="status">${STATUSES.map(s=>`<option ${r.status===s?'selected':''} ${s==='Approved'&&!canManage()?'disabled':''}>${s}</option>`).join('')}</select></label>
+ <label>Responsible person<input data-ev="${e.id}" data-f="owner" value="${esc(r.owner)}" placeholder="Name"></label>
+ <label>Due date<input type="date" data-ev="${e.id}" data-f="due" value="${esc(r.due)}"></label></div>
+ <label>Notes<textarea data-ev="${e.id}" data-f="notes" rows="2" placeholder="Where the evidence comes from, what is missing…">${esc(r.notes)}</textarea></label>
+ ${dz('ev:'+e.id)}
+ ${r.files.length?`<ul class="files">${r.files.map(f=>fileLi(f,'ev:'+e.id)).join('')}</ul>`:''}</article>`;
+}
+function viewStandards(){
+ return ph('Standards and evidence','Open a standard, read its indicators, then upload evidence for each item.')+
+ `<div class="filters"><label>Search<input type="search" data-ui="stdq" value="${esc(ui.q)}" placeholder="Evidence, person, note or file"></label>
+ <label>Domain<select data-ui="stddom"><option value="all">All domains</option>${DOMAINS.map(d=>`<option value="${d.id}" ${ui.domain===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label>
+ <label>Status<select data-ui="stdstatus"><option value="all">All statuses</option>${STATUSES.map(s=>`<option ${ui.status===s?'selected':''}>${s}</option>`).join('')}</select></label></div>
+ <p class="hint">Accepted: PDF, Word, Excel, PowerPoint, CSV, text and images, up to ${CONFIG.maxFileMB} MB each. Files stay in this browser.</p>
+ <div id="stdList">${stdList()}</div>`;
+}
+
+function libRows(){
+ const L=ui.lib,q=L.q.trim().toLowerCase();
+ let rows=ALLEV.flatMap(e=>g(e.id).files.map(f=>({f,e,st:g(e.id).status})));
+ rows=rows.filter(r=>(L.domain==='all'||r.e.dom===L.domain)&&(L.status==='all'||r.st===L.status)&&(L.by==='all'||r.f.by===L.by)&&(!q||[r.f.name,r.e.title,r.e.id,r.e.stdTitle].join(' ').toLowerCase().includes(q)));
+ const key={name:r=>r.f.name.toLowerCase(),std:r=>r.e.stdId*100+parseInt(r.e.id.split('E')[1]),status:r=>STATUSES.indexOf(r.st),by:r=>r.f.by.toLowerCase(),date:r=>r.f.ts,size:r=>r.f.size}[L.sort];
+ rows.sort((a,b)=>(key(a)>key(b)?1:key(a)<key(b)?-1:0)*L.dir);
+ return rows;
+}
+function libBody(){
+ const rows=libRows();
+ return rows.length?rows.map(r=>`<tr><td><b>${esc(r.f.name)}</b></td><td>${esc(r.e.id)}<br><small class="muted">${esc(r.e.title)}</small></td><td>${badge(r.st)}</td><td>${esc(r.f.by)}</td><td class="num">${esc(r.f.date)}</td><td class="num">${fmtSize(r.f.size)}</td><td><button class="btn sm" type="button" data-a="prevfile" data-id="${r.f.id}" data-name="${esc(r.f.name)}">Open</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No files match. Upload evidence in Standards and evidence.</td></tr>';
+}
+function viewLibrary(){
+ const L=ui.lib,by=[...new Set(ALLEV.flatMap(e=>g(e.id).files.map(f=>f.by)))].sort();
+ const th=(k,l,c='')=>`<th class="${c}" aria-sort="${L.sort===k?(L.dir>0?'ascending':'descending'):'none'}"><button type="button" data-a="libsort" data-k="${k}">${l}${L.sort===k?(L.dir>0?' ▲':' ▼'):''}</button></th>`;
+ return ph('Evidence library','Every uploaded file in one place. Search, filter and sort.')+
+ `<div class="filters"><label>Search<input type="search" data-ui="libq" value="${esc(L.q)}" placeholder="File or evidence name"></label>
+ <label>Domain<select data-ui="libdom"><option value="all">All</option>${DOMAINS.map(d=>`<option value="${d.id}" ${L.domain===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label>
+ <label>Status<select data-ui="libstatus"><option value="all">All</option>${STATUSES.map(s=>`<option ${L.status===s?'selected':''}>${s}</option>`).join('')}</select></label>
+ <label>Uploader<select data-ui="libby"><option value="all">Everyone</option>${by.map(b=>`<option ${L.by===b?'selected':''}>${esc(b)}</option>`).join('')}</select></label></div>
+ <div class="tw"><table><thead><tr>${th('name','File')}${th('std','Evidence')}${th('status','Status')}${th('by','Uploaded by')}${th('date','Date','num')}${th('size','Size','num')}<th><span class="vh">Actions</span></th></tr></thead><tbody id="libBody">${libBody()}</tbody></table></div>`;
+}
+
+function viewSurveys(){
+ const k=ui.survey,sv=SURVEYS[k],res=S.surveys[k]||[],link=safeUrl(S.links[k]);
+ const results=res.length?sv.qs.map((q,i)=>{
+  const c=[0,0,0,0,0];res.forEach(r=>c[r.a[i]-1]++);const avg=(res.reduce((a,r)=>a+r.a[i],0)/res.length);
+  return `<div class="res"><div class="row" style="justify-content:space-between"><span>${esc(q)}</span><b class="num">${avg.toFixed(2)} / 5</b></div>
+  <div class="dist" role="img" aria-label="${LIKERT.map((l,j)=>l+' '+c[j]).join(', ')}">${c.map((n,j)=>n?`<i style="width:${n/res.length*100}%;background:var(${LCOL[j]})" title="${LIKERT[j]}: ${n}"></i>`:'').join('')}</div>
+  <small class="muted">${LIKERT.map((l,j)=>`${l} ${c[j]}`).join(' · ')}</small></div>`}).join(''):'<p class="empty">No responses yet. Submit the form above or share the survey link.</p>';
+ return ph('Surveys','Collect stakeholder feedback and review the results.')+
+ `<div class="tabs" role="group" aria-label="Survey type">${Object.entries(SURVEYS).map(([key,v])=>`<button type="button" data-a="svsel" data-k="${key}" aria-pressed="${key===k}">${esc(v.title)} (${S.surveys[key].length})</button>`).join('')}</div>
+ <div class="grid two" style="align-items:start">
+ <div class="card"><h3>${esc(sv.title)}</h3><form id="svForm" novalidate>${sv.qs.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${esc(q)}</legend><div class="lk">${LIKERT.map((l,j)=>`<label><input type="radio" name="q${i}" value="${j+1}">${l}</label>`).join('')}</div></fieldset>`).join('')}
+ <label class="fld"><span>Comments (optional)</span><textarea id="svComment" rows="3"></textarea></label>
+ <div class="row" style="margin-top:12px"><button class="btn primary" type="button" data-a="svsubmit">Submit response</button></div></form></div>
+ <div class="card"><h3>Results · ${res.length} response${res.length===1?'':'s'}</h3>
+ <div class="legend">${LIKERT.map((l,j)=>`<span style="--c:var(${LCOL[j]})">${l}</span>`).join('')}</div>${results}
+ <div class="row" style="margin-top:12px"><button class="btn" type="button" data-a="svcsv">Show CSV</button>${canManage()&&res.length?'<button class="btn danger" type="button" data-a="svclear">Clear responses</button>':''}</div></div></div>
+ <div class="card"><h3>External survey link</h3><p class="muted">Using Google Forms or Microsoft Forms for wider distribution? Paste the link under Help and data. ${link?'':'No link saved for this survey yet.'}</p>${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Open ${esc(sv.title)} link</a>`:''}</div>`;
+}
+
+function viewForms(){
+ if(ui.formKey)return viewFormDetail(FMAP[ui.formKey]);
+ return ph('Forms and templates','Fill in digital forms, save them and keep blank templates for the team.')+
+ `<div class="grid">${FORMS.map(f=>{const n=(S.forms[f.key]||[]).length;return `<div class="card fcard" style="margin:0"><div><h3 style="font-size:17px">${esc(f.title)}</h3><p class="muted" style="font-size:14.5px">${esc(f.desc)}</p></div><div class="row" style="justify-content:space-between"><span class="pill">${n} saved</span><button class="btn primary sm" type="button" data-a="openform" data-key="${f.key}">Open form</button></div></div>`}).join('')}</div>
+ <div class="card" style="margin-top:16px"><h3>Blank templates</h3><p class="muted">Upload the blank Word or Excel version of each form so every teacher uses the same copy.</p>
+ <div class="grid two">${FORMS.map(f=>{const l=S.templates[f.key]||[];return `<div><b>${esc(f.title)}</b>${dz('tpl:'+f.key,'Drop template or <u>browse</u>')}${l.length?`<ul class="files">${l.map(x=>fileLi(x,'tpl:'+f.key)).join('')}</ul>`:''}</div>`}).join('')}</div></div>`;
+}
+function viewFormDetail(f){
+ const ents=(S.forms[f.key]||[]).slice().reverse();
+ return ph(f.title,f.desc,'<button class="btn" type="button" data-a="backforms">All forms</button>')+
+ `<div class="card"><h3>New entry</h3><form id="entryForm" novalidate><div class="fgrid">${f.fields.map(x=>fieldHTML(x)).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="btn primary" type="button" data-a="saveform">Save entry</button></div></form></div>
+ <div class="card"><h3>Saved entries (${ents.length})</h3>${ents.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Saved by</th><th>Completed</th><th><span class="vh">Actions</span></th></tr></thead><tbody>${ents.map(e=>{const n=Object.values(e.values).filter(v=>String(v).length).length;return `<tr><td class="num">${esc(e.date)}</td><td>${esc(e.by)}</td><td>${n} of ${f.fields.length} fields</td><td class="row"><button class="btn sm" type="button" data-a="viewentry" data-id="${e.id}">View</button>${canManage()||e.by===(S.user&&S.user.name)?`<button class="btn sm danger" type="button" data-a="delentry" data-id="${e.id}">Delete</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">No entries yet.</p>'}</div>`;
+}
+
+function viewPlan(){
+ const P=S.plan,avg=P.length?Math.round(P.reduce((a,p)=>a+Number(p.progress||0),0)/P.length):0;
+ const c=s=>P.filter(p=>p.status===s).length;
+ const pc={'Not Started':'--crit','In Progress':'--warn','Completed':'--good','Delayed':'--crit'};
+ return ph('Improvement plan','Goals, actions, owners and progress linked to the standards.','<button class="btn primary" type="button" data-a="planadd">Add action</button>')+
+ `<div class="grid" style="margin-bottom:16px"><div class="card tile" style="margin:0"><small>Actions</small><div class="big">${P.length}</div></div><div class="card tile" style="margin:0"><small>In progress</small><div class="big">${c('In Progress')}</div></div><div class="card tile" style="margin:0"><small>Completed</small><div class="big">${c('Completed')}</div></div><div class="card tile" style="margin:0"><small>Average progress</small><div class="big">${avg}%</div></div></div>
+ <div class="tw"><table><thead><tr><th>Goal</th><th>Standard</th><th>Owner</th><th>Dates</th><th>Status</th><th>Progress</th><th><span class="vh">Actions</span></th></tr></thead><tbody>${P.length?P.map(p=>`<tr><td><b>${esc(p.goal)}</b>${p.sample?' <span class="pill">Sample</span>':''}<br><small class="muted">${esc(p.actions)}</small></td><td>${esc(stdName(p.std))}</td><td>${esc(p.owner)}</td><td class="num">${esc(p.start)}<br>${esc(p.end)}</td><td><span class="badge" style="--c:var(${pc[p.status]||'--muted'})">${esc(p.status)}</span></td><td style="min-width:120px">${prog(Number(p.progress)||0)}<small class="num">${Number(p.progress)||0}%</small></td><td class="row"><button class="btn sm" type="button" data-a="planedit" data-id="${p.id}">Edit</button>${canManage()?`<button class="btn sm danger" type="button" data-a="plandel" data-id="${p.id}">Delete</button>`:''}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No actions yet.</td></tr>'}</tbody></table></div>`;
+}
+const PLAN_FIELDS=()=>[{k:'goal',label:'Goal',type:'textarea'},{k:'std',label:'Linked standard',type:'select',opts:STDOPTS},{k:'actions',label:'Action steps',type:'textarea'},{k:'owner',label:'Owner',type:'text'},{k:'start',label:'Start date',type:'date'},{k:'end',label:'End date',type:'date'},{k:'status',label:'Status',type:'select',opts:['Not Started','In Progress','Completed','Delayed']},{k:'progress',label:'Progress (0 to 100)',type:'number'}];
+
+function viewTeam(){
+ return ph('Team and tasks','Who is on the accreditation team and what each person owns.')+
+ `<div class="grid two" style="align-items:start"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">Team members</h3><button class="btn primary sm" type="button" data-a="memadd">Add member</button></div>
+ ${S.team.length?`<ul class="plain">${S.team.map(m=>`<li><span><b>${esc(m.name)}</b>${m.sample?' <span class="pill">Sample</span>':''}<br><small class="muted">${esc(m.role)}${m.committee?' · '+esc(m.committee):''}</small>${m.standards&&m.standards.length?`<br><small>${m.standards.map(esc).join(', ')}</small>`:''}</span><span class="row"><button class="btn sm" type="button" data-a="memedit" data-id="${m.id}">Edit</button>${canManage()?`<button class="btn sm danger" type="button" data-a="memdel" data-id="${m.id}">Remove</button>`:''}</span></li>`).join('')}</ul>`:'<p class="empty">No members yet.</p>'}</div>
+ <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">Tasks</h3><button class="btn primary sm" type="button" data-a="taskadd">Add task</button></div>
+ ${S.tasks.length?`<ul class="plain">${S.tasks.map(t=>`<li><label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink);font-size:16px"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span style="${t.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(t.title)}${t.sample?' <span class="pill">Sample</span>':''}<br><small class="muted">${esc(t.who||'Unassigned')} · ${esc(t.due||'No date')}</small></span></label><button class="btn sm danger" type="button" data-a="taskdel" data-id="${t.id}">Delete</button></li>`).join('')}</ul>`:'<p class="empty">No tasks yet.</p>'}</div></div>`;
+}
+
+function viewHelp(){
+ const L=S.links;
+ return ph('Help and data','Contacts, common questions, links and backups.')+
+ `<div class="grid two" style="align-items:start"><div class="card"><h3>Contact</h3><p>Replace these placeholders with your own details.</p><ul class="plain"><li><span>Cognia coordinator</span><b>Name · email</b></li><li><span>Head of school</span><b>Name · email</b></li><li><span>School office</span><b>Phone · email</b></li><li><span>Address</span><b>Dahrat Laban, Riyadh</b></li></ul></div>
+ <div class="card"><h3>Frequently asked questions</h3>
+ <details class="faq"><summary>Where are my files stored?</summary><p class="muted">In this browser on this device. Nobody else can see them, and clearing site data removes them. Use the backup below and keep the originals in a shared drive.</p></details>
+ <details class="faq"><summary>How do several people share one portal?</summary><p class="muted">This version has no server. For shared uploads, paste a Google Drive folder link inside each standard (or one main folder below). The team uploads files in Drive and the portal keeps the link and the status.</p></details>
+ <details class="faq"><summary>Who can approve evidence?</summary><p class="muted">Only Admin and Coordinator roles can set an item to Approved or remove other people's files.</p></details>
+ <details class="faq"><summary>Is the sign-in secure?</summary><p class="muted">No. It is a demo that picks a role. Real security needs a backend.</p></details>
+ <details class="faq"><summary>Can I download a file?</summary><p class="muted">Use Open, then Download. Some embedded viewers block downloads; open the portal in its own browser tab if that happens.</p></details></div></div>
+ <div class="card"><h3>Links</h3><div class="fgrid">
+ ${[['drive','Shared Drive folder (evidence)'],['student','Student survey link'],['parent','Parent survey link'],['staff','Staff survey link']].map(([k,l])=>`<label class="fld"><span>${l}</span><input type="url" data-link="${k}" value="${esc(L[k])}" placeholder="https://"></label>`).join('')}</div></div>
+ <div class="card"><h3>Backup and restore</h3><p class="muted">The backup covers entries, statuses, surveys, plan and tasks. File contents are not included, only their names.</p>
+ <div class="row"><button class="btn" type="button" data-a="backup">Show backup</button><button class="btn" type="button" data-a="restore">Restore from backup</button>${S.user&&S.user.role==='Admin'?'<button class="btn danger" type="button" data-a="reset">Erase all data</button>':''}</div></div>`;
+}
+
+const VIEWS={home:viewHome,about:viewAbout,standards:viewStandards,library:viewLibrary,surveys:viewSurveys,forms:viewForms,plan:viewPlan,team:viewTeam,help:viewHelp};
+const route=()=>{const r=location.hash.slice(1);return VIEWS[r]?r:'home'};
+
+function render(){
+ const r=route();
+ $('#view').innerHTML=VIEWS[r]();
+ $('#nav').innerHTML=ROUTES.map(([k,l])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${svg(k==='home'?'home':k==='about'?'about':k)}${l}</a>`).join('');
+ const p=evPct();$('#progChip').textContent=`Evidence ${p.pct}%`;
+ $('#userBtn').textContent=S.user?`${S.user.name} · ${S.user.role}`:'Sign in';
+ $('#themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';
+}
+
+/* =====================================================================
+   DIALOGS
+   ===================================================================== */
+function loginDialog(){
+ modal(`<h3>Sign in to the portal</h3><p class="muted">This is a demo sign-in that sets your name and role. It is not a security control.</p>
+ <label class="fld"><span>Your name</span><input id="lgName" value="${esc(S.user?S.user.name:'')}" autocomplete="name"></label>
+ <label class="fld" style="margin-top:10px"><span>Role</span><select id="lgRole">${['Admin','Coordinator','Teacher'].map(r=>`<option ${S.user&&S.user.role===r?'selected':''}>${r}</option>`).join('')}</select></label>
+ <p class="hint" style="margin-top:8px">Admin and Coordinator can approve evidence and delete any file. Teachers can upload and edit.</p>
+ <div class="row"><button class="btn primary" type="button" data-a="login">Continue</button></div>`);
+}
+function editDialog(title,fields,vals,onSave){
+ window.__save=onSave;
+ modal(`<h3>${esc(title)}</h3><form id="mForm" novalidate><div class="fgrid">${fields.map(f=>fieldHTML(f,vals[f.k]??'')).join('')}</div></form><div class="row"><button class="btn" type="button" data-a="close">Cancel</button><button class="btn primary" type="button" data-a="msave">Save</button></div>`,true);
+}
+function textDialog(title,text,note){
+ modal(`<h3>${esc(title)}</h3>${note?`<p class="muted">${note}</p>`:''}<textarea id="txtArea" class="mono" rows="14" readonly>${esc(text)}</textarea><div class="row"><button class="btn" type="button" data-a="close">Close</button><button class="btn primary" type="button" data-a="copytxt">Copy</button></div>`,true);
+ const t=$('#txtArea');if(t)t.select();
+}
+function summaryText(){
+ const p=evPct(),lines=[`Horizon International Schools · Dahrat Laban Branch`,`Cognia accreditation progress · ${today()}`,'',`Evidence: ${p.done} of ${p.total} items uploaded or approved (${p.pct}%)`];
+ DOMAINS.forEach(d=>{const ev=ALLEV.filter(e=>e.dom===d.id);lines.push(`  ${d.name}: ${ev.filter(e=>isDone(e.id)).length}/${ev.length}`)});
+ lines.push('',`Forms started: ${FORMS.filter(f=>(S.forms[f.key]||[]).length).length} of ${FORMS.length}`,`Survey responses: ${Object.entries(S.surveys).map(([k,v])=>`${SURVEYS[k].title} ${v.length}`).join(', ')}`,`Improvement plan actions: ${S.plan.length}`,'','Items not started:');
+ ALLEV.filter(e=>g(e.id).status==='Not Started').forEach(e=>lines.push(`- ${e.id} ${e.title}${g(e.id).owner?' ('+g(e.id).owner+')':''}`));
+ return lines.join('\n');
+}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+
+/* =====================================================================
+   ACTIONS
+   ===================================================================== */
+const A={
+ close:()=>closeModal(),
+ theme(){const r=document.documentElement,dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=dark?'light':'dark';S.theme=r.dataset.theme;save();render()},
+ signout:()=>loginDialog(),
+ login(){const n=$('#lgName').value.trim();if(!n){toast('Enter your name to continue.','err');return}S.user={name:n,role:$('#lgRole').value};save();$('#modal-root').innerHTML='';render()},
+ exp:()=>textDialog('Progress summary',summaryText(),'Printing is not available in this view, so copy the summary into a document or email.'),
+ copytxt:()=>copyText($('#txtArea').value),
+ async prevfile(b){
+  const blob=await DB.get(b.dataset.id);
+  if(!blob){toast('This file is not stored in this browser anymore.','err');return}
+  const url=URL.createObjectURL(blob),img=/^image\//.test(blob.type);
+  modal(`<h3>${esc(b.dataset.name)}</h3>${img?`<img class="pv" src="${url}" alt="Preview of ${esc(b.dataset.name)}">`:`<p class="muted">Previews are available for images. This file is ${esc(blob.type||'a document')}, ${fmtSize(blob.size)}.</p>`}<div class="row"><button class="btn" type="button" data-a="close">Close</button><a class="btn primary" href="${url}" download="${esc(b.dataset.name)}">Download</a></div><p class="hint">If the download does nothing, open the portal in its own browser tab and try again.</p>`);
+ },
+ async delfile(b){
+  const [k,key]=b.dataset.ctx.split(':'),id=b.dataset.id;
+  const list=k==='ev'?mk(key).files:(S.templates[key]||[]);
+  const i=list.findIndex(f=>f.id===id);if(i<0)return;
+  try{await DB.del(id)}catch(e){}
+  list.splice(i,1);
+  if(k==='ev'&&!list.length&&g(key).status==='Uploaded')mk(key).status='In Progress';
+  save();toast('File deleted.');render();
+ },
+ libsort(b){const L=ui.lib,k=b.dataset.k;if(L.sort===k)L.dir*=-1;else{L.sort=k;L.dir=1}render()},
+ svsel(b){ui.survey=b.dataset.k;render()},
+ svsubmit(){
+  const sv=SURVEYS[ui.survey],a=[];
+  for(let i=0;i<sv.qs.length;i++){const c=$(`#svForm input[name=q${i}]:checked`);if(!c){toast(`Answer question ${i+1} before submitting.`,'err');$(`#svForm input[name=q${i}]`).focus();return}a.push(Number(c.value))}
+  S.surveys[ui.survey].push({id:uid(),date:today(),a,comment:$('#svComment').value.trim()});save();toast('Response saved. Thank you.');render();
+ },
+ svcsv(){
+  const sv=SURVEYS[ui.survey],res=S.surveys[ui.survey];
+  const rows=[['Date',...sv.qs,'Comment'],...res.map(r=>[r.date,...r.a,r.comment])];
+  textDialog(sv.title+' · CSV',rows.map(r=>r.map(csvCell).join(',')).join('\n'),'Copy this into a spreadsheet and save it as a .csv file.');
+ },
+ svclear(){modal(`<h3>Clear all responses?</h3><p>This removes every ${esc(SURVEYS[ui.survey].title)} response from this browser. It cannot be undone.</p><div class="row"><button class="btn" type="button" data-a="close">Keep them</button><button class="btn danger" type="button" data-a="svclear2">Clear responses</button></div>`)},
+ svclear2(){S.surveys[ui.survey]=[];save();closeModal();toast('Responses cleared.');render()},
+ openform(b){ui.formKey=b.dataset.key;render();scrollTo(0,0)},
+ backforms(){ui.formKey=null;render()},
+ saveform(){
+  const f=FMAP[ui.formKey],v=collect($('#entryForm'));
+  if(!Object.values(v).some(x=>String(x).length)){toast('Fill in at least one field before saving.','err');return}
+  (S.forms[f.key]??=[]).push({id:uid(),date:today(),by:S.user?S.user.name:'Unknown',values:v});save();toast('Entry saved.');render();
+ },
+ viewentry(b){
+  const f=FMAP[ui.formKey],e=S.forms[f.key].find(x=>x.id===b.dataset.id);if(!e)return;
+  const txt=f.fields.filter(x=>String(e.values[x.k]||'').length).map(x=>{const o=(x.opts||[]).find(o=>Array.isArray(o)&&o[0]===e.values[x.k]);return `${x.label}: ${o?o[1]:e.values[x.k]}`}).join('\n');
+  textDialog(`${f.title} · ${e.date}`,txt||'(empty)');
+ },
+ delentry(b){const f=FMAP[ui.formKey];S.forms[f.key]=S.forms[f.key].filter(x=>x.id!==b.dataset.id);save();toast('Entry deleted.');render()},
+ planadd(){editDialog('Add improvement action',PLAN_FIELDS(),{status:'Not Started',progress:0,start:today()},v=>{S.plan.push({id:uid(),...v});})},
+ planedit(b){const p=S.plan.find(x=>x.id===b.dataset.id);editDialog('Edit improvement action',PLAN_FIELDS(),p,v=>{Object.assign(p,v,{sample:false})})},
+ plandel(b){S.plan=S.plan.filter(x=>x.id!==b.dataset.id);save();render()},
+ memadd(){editDialog('Add team member',MEM_FIELDS(),{},v=>{S.team.push({id:uid(),...v})})},
+ memedit(b){const m=S.team.find(x=>x.id===b.dataset.id);editDialog('Edit team member',MEM_FIELDS(),m,v=>{Object.assign(m,v,{sample:false})})},
+ memdel(b){S.team=S.team.filter(x=>x.id!==b.dataset.id);save();render()},
+ taskadd(){editDialog('Add task',TASK_FIELDS(),{},v=>{S.tasks.push({id:uid(),done:false,...v})})},
+ taskdel(b){S.tasks=S.tasks.filter(x=>x.id!==b.dataset.id);save();render()},
+ msave(){
+  const v=collect($('#mForm'));
+  if(window.__save===undefined)return;
+  const first=Object.values(v).find(x=>typeof x==='string'&&x.length);
+  if(!first){toast('Fill in at least one field.','err');return}
+  window.__save(v);window.__save=undefined;save();closeModal();toast('Saved.');render();
+ },
+ backup:()=>textDialog('Backup',JSON.stringify(S,null,1),'Copy this text and keep it somewhere safe. Paste it back under Restore to recover the data.'),
+ restore(){modal(`<h3>Restore from backup</h3><p class="muted">Paste the backup text. This replaces the current entries, statuses and plan.</p><textarea id="rsArea" class="mono" rows="10"></textarea><div class="row"><button class="btn" type="button" data-a="close">Cancel</button><button class="btn primary" type="button" data-a="restore2">Restore</button></div>`,true)},
+ restore2(){try{const o=JSON.parse($('#rsArea').value);if(!o||typeof o!=='object'||!o.evidence)throw 0;S=Object.assign(seed(),o);save();closeModal();toast('Backup restored.');render()}catch(e){toast('That text is not a valid backup. Paste the whole backup and try again.','err')}},
+ reset(){modal(`<h3>Erase all data?</h3><p>This deletes every entry, survey response, plan action and file list in this browser. It cannot be undone.</p><div class="row"><button class="btn" type="button" data-a="close">Keep my data</button><button class="btn danger" type="button" data-a="reset2">Erase everything</button></div>`)},
+ reset2(){const u=S.user,th=S.theme;S=seed();S.user=u;S.theme=th;save();closeModal();toast('All data erased.');render()}
+};
+const MEM_FIELDS=()=>[{k:'name',label:'Name',type:'text'},{k:'role',label:'Role',type:'text'},{k:'committee',label:'Committee',type:'text'},{k:'standards',label:'Assigned standards (hold Ctrl or Cmd to pick several)',type:'multi',opts:STDOPTS}];
+const TASK_FIELDS=()=>[{k:'title',label:'Task',type:'text'},{k:'who',label:'Assigned to',type:'select',opts:S.team.map(m=>m.name)},{k:'due',label:'Due date',type:'date'}];
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ if(b.dataset.a==='ovl'){if(e.target===b)closeModal();return}
+ const fn=A[b.dataset.a];if(fn)fn(b,e);
+});
+document.addEventListener('input',e=>{
+ const t=e.target,u=t.dataset.ui;
+ if(u==='stdq'){ui.q=t.value;$('#stdList').innerHTML=stdList()}
+ if(u==='libq'){ui.lib.q=t.value;$('#libBody').innerHTML=libBody()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target,u=t.dataset.ui;
+ if(t.dataset.ev){const r=mk(t.dataset.ev);r[t.dataset.f]=t.value;save();if(t.dataset.f==='status')render();else{const p=evPct();$('#progChip').textContent=`Evidence ${p.pct}%`}return}
+ if(t.dataset.up){const z=t.closest('.dz'),[k,key]=z.dataset.t.split(':');addFiles(t.files,k==='ev'?{ev:key}:{tpl:key},z);t.value='';return}
+ if(t.dataset.drive){const v=t.value.trim();if(v&&!safeUrl(v)){toast('Links must start with http:// or https://','err');return}S.links.std[t.dataset.drive]=v;save();toast('Drive folder saved.');render();return}
+ if(t.dataset.link){const v=t.value.trim();if(v&&!safeUrl(v)){toast('Links must start with http:// or https://','err');return}S.links[t.dataset.link]=v;save();toast('Link saved.');return}
+ if(t.dataset.task){const k=S.tasks.find(x=>x.id===t.dataset.task);if(k){k.done=t.checked;save();render()}return}
+ if(u==='stddom'||u==='stdstatus'){if(u==='stddom')ui.domain=t.value;else ui.status=t.value;$('#stdList').innerHTML=stdList()}
+ if(u==='libdom'||u==='libstatus'||u==='libby'){ui.lib[{libdom:'domain',libstatus:'status',libby:'by'}[u]]=t.value;$('#libBody').innerHTML=libBody()}
+});
+document.addEventListener('toggle',e=>{
+ const d=e.target;if(!d.matches||!d.matches('details.std')||ui.q||ui.status!=='all')return;
+ d.open?ui.open.add(d.dataset.key):ui.open.delete(d.dataset.key);
+},true);
+['dragenter','dragover'].forEach(n=>document.addEventListener(n,e=>{const z=e.target.closest&&e.target.closest('.dz');if(z){e.preventDefault();z.classList.add('over')}}));
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('.dz');if(z)z.classList.remove('over')});
+document.addEventListener('drop',e=>{
+ const z=e.target.closest&&e.target.closest('.dz');
+ if(z){e.preventDefault();z.classList.remove('over');const[k,key]=z.dataset.t.split(':');addFiles(e.dataTransfer.files,k==='ev'?{ev:key}:{tpl:key},z)}
+ else if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length)e.preventDefault();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+addEventListener('hashchange',()=>{ui.formKey=null;render();scrollTo(0,0)});
+
+/* =====================================================================
+   START
+   ===================================================================== */
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+render();
+if(!S.user)loginDialog();
+</script>
+</body>
+</html>
